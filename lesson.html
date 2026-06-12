@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Trung - Toàn diện</title>
+    <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+    <link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+    <div class="app-layout">
+        
+        <!-- CỘT TRÁI -->
+        <aside class="sidebar">
+            <a href="dashboard.html" class="back-link">← Tất cả tiếng Trung</a>
+            <!-- CỘT TRÁI: DANH SÁCH BÀI HỌC -->
+            <div class="course-header">
+                <!-- ID để JS tự đổi tên -->
+                <h2 id="course-title">Đang tải... <span class="badge" id="course-badge">...</span></h2>
+                <p class="vocab-count" id="course-vocab-count">0/0 từ đã thuộc</p>
+                <div class="progress-text">
+                    <span>TIẾN ĐỘ TỪ VỰNG</span>
+                    <span>0%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+            </div>
+            <div class="list-header">
+                <h3>DANH SÁCH BÀI HỌC</h3>
+                <span class="list-count" id="total-lists">0</span>
+            </div>
+            <div class="lesson-list" id="sidebar-list"></div>
+        </aside>
+
+        <!-- CỘT PHẢI -->
+        <main class="learning-area">
+            
+            <div class="learning-tabs" id="main-tabs">
+                <button class="tab active" data-tab="flashcard">📖 Flashcard</button>
+                <button class="tab" data-tab="quiz">☑ Quiz</button>
+                <button class="tab" data-tab="listening">🔊 Listening</button>
+                <button class="tab" data-tab="typing">⌨ Gõ từ</button>
+                <button class="tab" data-tab="writing">✍ Viết chữ</button>
+            </div>
+
+            <!-- WORKSPACE 1: FLASHCARD -->
+            <div id="ws-flashcard" class="workspace active">
+                <div class="session-progress">
+                    <span class="step-count">1/28</span>
+                    <div class="step-bar-container">
+                        <div class="step-bar"><div class="step-fill" style="width: 0%;"></div></div>
+                        <span class="step-percent">0%</span>
+                    </div>
+                </div>
+                <div class="flashcard" id="flashcard">
+                    <div class="card-content">
+                        <h1 class="hanzi" id="word-hanzi">北京</h1>
+                        <p class="pinyin" id="word-pinyin">Běijīng</p>
+                        <span class="hint" id="word-meaning">Bấm thẻ để xem nghĩa</span>
+                    </div>
+                </div>
+                <div class="controls">
+                    <div class="row-top">
+                        <button class="btn-icon" id="btn-listen">🔊 Nghe</button>
+                        <button class="btn-review" id="btn-review">📖 Cần ôn</button>
+                        <button class="btn-mastered" id="btn-mastered">✔ Đã thuộc</button>
+                        <button class="btn-icon" id="btn-reset">↺ Làm lại</button>
+                    </div>
+                    <div class="row-bottom">
+                        <button class="btn-nav" id="btn-prev">Từ trước</button>
+                        <button class="btn-nav primary" id="btn-next">Từ tiếp</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKSPACE 2: QUIZ -->
+            <div id="ws-quiz" class="workspace hidden">
+                <div class="mode-header"><span class="step-count">Câu hỏi 1 / 28</span></div>
+                <div class="quiz-container" id="quiz-question-area">
+                    <h1 class="quiz-word" id="quiz-question">打电话</h1>
+                    <p class="quiz-desc">Chọn nghĩa tiếng Việt phù hợp nhất với từ tiếng Trung đang hiển thị.</p>
+                    <div class="quiz-options" id="quiz-options"></div>
+                </div>
+                <div class="quiz-container hidden" id="quiz-result-area">
+                    <h1 class="quiz-word" style="color: #38a169;">Hoàn thành List!</h1>
+                    <p class="quiz-desc">Kết quả bài trắc nghiệm của bạn:</p>
+                    <div class="result-stats">
+                        <div class="stat-box correct-box">
+                            <span class="stat-num" id="quiz-stat-correct">0</span>
+                            <span class="stat-label">Câu đúng</span>
+                        </div>
+                        <div class="stat-box wrong-box">
+                            <span class="stat-num" id="quiz-stat-wrong">0</span>
+                            <span class="stat-label">Câu sai</span>
+                        </div>
+                    </div>
+                    <button class="btn-check" id="btn-quiz-retry" style="max-width: 300px; margin: 40px auto 0;">Làm lại bài này</button>
+                </div>
+            </div>
+
+            <!-- WORKSPACE 3: LISTENING -->
+            <div id="ws-listening" class="workspace hidden">
+                <div class="mode-header"><span class="step-count">Câu hỏi 1 / 28</span></div>
+                <div class="interactive-container">
+                    <div class="left-panel">
+                        <button class="big-audio-btn" id="listen-play-btn">🔊</button>
+                        <p>Nhấn biểu tượng loa để nghe lại phát âm bất cứ lúc nào trước khi gửi đáp án.</p>
+                    </div>
+                    <div class="right-panel">
+                        <p class="panel-label">Bạn nghe thấy từ gì?</p>
+                        
+                        <!-- Ô nhập liệu -->
+                        <div id="listen-input-wrapper">
+                            <input type="text" id="listen-input" class="text-input" placeholder="Nhập chữ Hán hoặc pinyin...">
+                        </div>
+                        
+                        <!-- Khu vực báo lỗi (Ẩn mặc định) -->
+                        <div id="listen-feedback-area" class="hidden">
+                            <div class="feedback-box error-display">
+                                <span id="listen-wrong-text"></span>
+                                <span class="error-icon">⊗</span>
+                            </div>
+                            <div class="feedback-box correct-display">
+                                <p class="feedback-label">Từ đúng là</p>
+                                <h2 class="feedback-hanzi" id="listen-correct-hanzi"></h2>
+                                <p class="feedback-pinyin" id="listen-correct-pinyin"></p>
+                                <p class="feedback-meaning" id="listen-correct-meaning"></p>
+                            </div>
+                        </div>
+
+                        <button class="btn-check" id="listen-check-btn">Kiểm tra</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKSPACE 4: TYPING -->
+            <div id="ws-typing" class="workspace hidden">
+                <div class="mode-header"><span class="step-count">Câu hỏi 1 / 28</span></div>
+                <div class="typing-container">
+                    <p class="panel-label" style="text-align: center; color: var(--text-muted);">NGHĨA</p>
+                    <h1 class="typing-meaning" id="typing-question">đồ vật, thứ</h1>
+                    <p class="quiz-desc">Nhập chữ Hán hoặc pinyin không dấu thanh.</p>
+                    
+                    <div class="typing-input-area">
+                        <!-- Ô nhập liệu -->
+                        <div id="typing-input-wrapper">
+                            <input type="text" id="typing-input" class="text-input center-input" placeholder="Ví dụ: 安排 hoặc anpai">
+                        </div>
+
+                        <!-- Khu vực báo lỗi (Ẩn mặc định) -->
+                        <div id="typing-feedback-area" class="hidden">
+                            <div class="feedback-box error-display" style="justify-content: center;">
+                                <span id="typing-wrong-text"></span>
+                                <span class="error-icon" style="position: absolute; right: 20px;">⊗</span>
+                            </div>
+                            <div class="feedback-box neutral-display">
+                                <h2 class="feedback-hanzi" id="typing-correct-hanzi" style="color: var(--text-main);"></h2>
+                                <p class="feedback-pinyin" id="typing-correct-pinyin" style="color: var(--text-muted);"></p>
+                            </div>
+                        </div>
+
+                        <button class="btn-check" id="typing-check-btn">Kiểm tra</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKSPACE 5: WRITING -->
+            <div id="ws-writing" class="workspace hidden">
+                <div class="mode-header"><span class="step-count">Câu hỏi 1 / 28</span></div>
+                <div class="writing-layout">
+                    <div class="writing-left">
+                        <div id="character-canvas" class="canvas-box"></div>
+                        <p class="writing-subtext" id="writing-char-index">Viết chữ 1/2: 杯</p>
+                    </div>
+                    
+                    <div class="writing-right">
+                        <p class="panel-label">TỪ CẦN VIẾT</p>
+                        <h2 class="writing-word" id="writing-word-display">杯子</h2>
+                        <p class="writing-pinyin" id="writing-pinyin">bēizi</p>
+                        
+                        <p class="panel-label" style="margin-top: 20px;">NGHĨA</p>
+                        <p class="writing-meaning" id="writing-meaning">cốc</p>
+
+                        <button class="btn-outline" id="btn-animate-stroke">👁 Xem hướng dẫn nét</button>
+                        <div class="error-box">Lỗi nét: <strong id="stroke-errors">0</strong></div>
+                        <button class="btn-check btn-disabled" id="btn-writing-next" disabled>Từ tiếp theo</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL -->
+    <div id="reset-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 class="modal-title">Làm lại từ đầu?</h3>
+            <p class="modal-text">Bạn có chắc muốn làm lại List này từ đầu? Toàn bộ tiến độ sẽ bị xóa.</p>
+            <div class="modal-actions">
+                <button id="modal-btn-cancel" class="btn-modal btn-cancel">Hủy bỏ</button>
+                <button id="modal-btn-confirm" class="btn-modal btn-confirm">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="lesson.js"></script>
+</body>
+</html>

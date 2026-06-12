@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch sử học tập - KienlongEducation</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        /* ================= CSS GIAO DIỆN LỊCH SỬ HỌC TẬP ================= */
+        body { background-color: #f8fafc; color: #1e293b; }
+        
+        .history-wrapper {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .history-header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .history-subtitle {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Nút Tab chuyển đổi */
+        .history-tabs {
+            display: flex;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .htab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            font-size: 15px;
+            color: #64748b;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .htab-btn.active {
+            background: white;
+            color: #0f172a;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Khối thống kê tổng quan (Màu xanh đen) */
+        .summary-card-dark {
+            background-color: #111827; /* Xanh đen đậm */
+            border-radius: 16px;
+            padding: 30px;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(17, 24, 39, 0.2);
+        }
+
+        .sc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .sc-label { font-size: 14px; color: #9ca3af; font-weight: 600; margin-bottom: 5px;}
+        .sc-percent { font-size: 40px; font-weight: 800; line-height: 1; }
+        .sc-fraction { font-size: 14px; color: #d1d5db; }
+
+        .sc-progress-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .sc-progress-fill {
+            height: 100%;
+            background: #60a5fa; /* Xanh biển sáng */
+            border-radius: 3px;
+        }
+
+        .sc-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .stat-box-label { font-size: 12px; color: #9ca3af; margin-bottom: 5px;}
+        .stat-box-value { font-size: 20px; font-weight: bold; }
+
+        /* Khóa học cụ thể */
+        .course-history-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .course-history-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.04);
+            border-color: #cbd5e0;
+        }
+
+        .chc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chc-title-group { display: flex; align-items: center; gap: 10px; }
+        .chc-title { font-size: 18px; font-weight: bold; color: #0f172a; }
+        .chc-badge { font-size: 11px; padding: 3px 8px; border: 1px solid #e2e8f0; border-radius: 12px; color: #64748b; font-weight: 600;}
+        
+        .chc-btn {
+            background: white;
+            border: 1px solid #cbd5e0;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f172a;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .chc-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+
+        .chc-progress-text { display: flex; justify-content: space-between; font-size: 14px; color: #64748b; margin-bottom: 8px; }
+        .chc-bar { height: 4px; background: #f1f5f9; border-radius: 2px; margin-bottom: 15px; overflow: hidden;}
+        .chc-fill { height: 100%; background: #94a3b8; border-radius: 2px; }
+        .chc-footer { font-size: 12px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+
+    <header class="top-navbar">
+        <div class="brand">
+            <svg width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-icon">
+                <path d="M25 35 L50 45 L75 35 L75 75 L50 85 L25 75 Z" fill="#fca5a5" stroke="#2d3748" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M50 45 L50 85" stroke="#2d3748" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M32 45 L43 49" stroke="#2d3748" stroke-width="3" stroke-linecap="round"/>
+                <path d="M57 49 L68 45" stroke="#2d3748" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="50" cy="55" rx="45" ry="15" transform="rotate(-15 50 55)" stroke="#2d3748" stroke-width="3" fill="none"/>
+            </svg>
+            <div class="brand-info">
+                <h1 class="brand-name">KienlongEducation</h1>
+                <p class="brand-slogan">Ứng dụng học tiếng Trung</p>
+            </div>
+        </div>
+
+        <nav class="main-menu">
+            <a href="trangchu.html" class="nav-item">Trang chủ</a>
+            <a href="dashboard.html" class="nav-item">Từ vựng</a>
+            <a href="#" class="nav-item locked">Ngữ pháp 🔒</a>            
+        </nav>
+
+        <div class="user-account">
+            <div class="user-info-trigger">
+                <div class="avatar" id="header-avatar">T</div>
+                <span class="user-name" id="header-name">Đang tải... ▾</span>
+            </div>
+            <div class="dropdown-menu">
+                <div class="dropdown-header">
+                    <div class="dropdown-name" id="dropdown-name">Đang tải...</div>
+                    <div class="dropdown-email" id="dropdown-email">...</div>
+                    <span class="dropdown-badge">Sinh viên HCMUT</span>
+                </div>
+                <div class="dropdown-divider"></div>
+                <a href="dashboard.html" class="dropdown-item"><span>☰</span> Bộ từ của tôi</a>
+                <a href="history.html" class="dropdown-item"><span>⏱</span> Lịch sử học tập</a>
+                <a href="profile.html" class="dropdown-item"><span>👤</span> Hồ sơ</a>
+                <a href="#" class="dropdown-item"><span>⚙</span> Cài đặt</a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item text-red" onclick="handleLogout()"><span>↪</span> Đăng xuất</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="history-wrapper">
+        <h2 class="history-header-title"><span>⏱</span> Lịch sử học tập</h2>
+        <p class="history-subtitle">Theo dõi lần học gần đây theo từng mảng để xem lại kết quả nhanh hơn.</p>
+
+        <div class="history-tabs">
+            <button class="htab-btn active">Từ vựng</button>
+            <button class="htab-btn" style="color: #94a3b8; cursor: not-allowed;">Ngữ pháp 🔒</button>
+        </div>
+
+        <div class="summary-card-dark">
+            <div class="sc-label">Tổng tiến độ từ vựng</div>
+            <div class="sc-top">
+                <div class="sc-percent" id="total-percent">0%</div>
+                <div class="sc-fraction" id="total-fraction">0/5400 từ đã thuộc</div>
+            </div>
+            <div class="sc-progress-bar">
+                <div class="sc-progress-fill" id="total-fill" style="width: 0%;"></div>
+            </div>
+            <div class="sc-stats-grid">
+                <div class="stat-box">
+                    <div class="stat-box-label">Đang học</div>
+                    <div class="stat-box-value" id="stat-learning">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-label">Đã hoàn thành</div>
+                    <div class="stat-box-value" id="stat-completed">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-label">Bài học</div>
+                    <div class="stat-box-value" id="stat-lessons">186</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-label">Từ còn lại</div>
+                    <div class="stat-box-value" id="stat-remaining">5400</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="course-history-container">
+            </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Nạp thông tin Header
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (!isLoggedIn) { window.location.href = 'index.html'; return; }
+
+            const userName = localStorage.getItem('currentUserName') || "Người dùng ẩn danh";
+            const userEmail = localStorage.getItem('currentUserEmail') || "";
+            document.getElementById('header-name').innerHTML = `${userName} ▾`;
+            document.getElementById('header-avatar').textContent = userName.charAt(0).toUpperCase();
+            document.getElementById('dropdown-name').textContent = userName;
+            document.getElementById('dropdown-email').textContent = userEmail;
+
+            // 2. Cấu hình CSDL các khóa học (Khớp với thực tế web của bạn)
+            const courses = [
+                { id: 'hsk1', title: 'Từ vựng HSK 1 3.0 - 500 từ', level: 'Lv1', total: 500, lists: 18 },
+                { id: 'hsk2', title: 'Từ vựng HSK 2', level: 'Lv2', total: 200, lists: 8 },
+                { id: 'hsk3', title: 'Từ vựng HSK 3', level: 'Lv3', total: 300, lists: 12 },
+                { id: 'hsk4', title: 'Từ vựng HSK 4', level: 'Lv4', total: 600, lists: 20 },
+                { id: 'hsk5', title: 'Từ vựng HSK 5', level: 'Lv5', total: 1300, lists: 44 },
+                { id: 'hsk6', title: 'Từ vựng HSK 6', level: 'Lv6', total: 2500, lists: 84 }
+            ];
+
+            let globalMastered = 0;
+            let globalTotal = 0;
+            let globalLists = 0;
+            let coursesLearning = 0;
+            let coursesCompleted = 0;
+
+            const container = document.getElementById('course-history-container');
+
+            // 3. Quét từng khóa học để tính toán & vẽ giao diện
+            courses.forEach(course => {
+                let mastered = parseInt(localStorage.getItem(`progress_${course.id}`)) || 0;
+                if (mastered > course.total) mastered = course.total;
+                
+                let percent = Math.round((mastered / course.total) * 100) || 0;
+                let remaining = course.total - mastered;
+
+                // Cộng dồn cho bảng Tổng quan
+                globalMastered += mastered;
+                globalTotal += course.total;
+                globalLists += course.lists;
+
+                if (mastered > 0 && mastered < course.total) coursesLearning++;
+                if (mastered === course.total && course.total > 0) coursesCompleted++;
+
+                // Vẽ HTML cho từng thẻ khóa học
+                let cardHTML = `
+                    <div class="course-history-card">
+                        <div class="chc-header">
+                            <div class="chc-title-group">
+                                <div class="chc-title">${course.title}</div>
+                                <div class="chc-badge">${course.level}</div>
+                            </div>
+                            <button class="chc-btn" onclick="window.location.href='lesson.html?course=${course.id}'">Mở từ vựng</button>
+                        </div>
+                        <div class="chc-progress-text">
+                            <span>${mastered}/${course.total} từ đã hoàn thành</span>
+                            <span style="font-weight:bold; color:#0f172a;">${percent}%</span>
+                        </div>
+                        <div class="chc-bar">
+                            <div class="chc-fill" style="width: ${percent}%; background-color: ${percent > 0 ? '#10b981' : '#e2e8f0'};"></div>
+                        </div>
+                        <div class="chc-footer">
+                            ${course.lists} bài học &nbsp;•&nbsp; ${remaining} từ còn lại
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHTML);
+            });
+
+            // 4. Đổ dữ liệu lên Bảng Thống kê Tối (Dark Card)
+            let globalPercent = Math.round((globalMastered / globalTotal) * 100) || 0;
+            let globalRemaining = globalTotal - globalMastered;
+
+            document.getElementById('total-percent').textContent = `${globalPercent}%`;
+            document.getElementById('total-fraction').textContent = `${globalMastered}/${globalTotal} từ đã thuộc`;
+            document.getElementById('total-fill').style.width = `${globalPercent}%`;
+            
+            document.getElementById('stat-learning').textContent = coursesLearning;
+            document.getElementById('stat-completed').textContent = coursesCompleted;
+            document.getElementById('stat-lessons').textContent = globalLists;
+            document.getElementById('stat-remaining').textContent = globalRemaining;
+        });
+
+        // Hàm Đăng xuất
+        // Hàm xử lý Đăng xuất có xác nhận
+        function handleLogout() {
+            // Hiện hộp thoại hỏi người dùng (Trả về true nếu chọn OK, false nếu chọn Hủy)
+            const isConfirm = confirm("Bạn có chắc chắn muốn đăng xuất khỏi KienlongEducation không?");
+            
+            // Nếu người dùng đồng ý đăng xuất
+            if (isConfirm) {
+                // Xóa bộ nhớ
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('currentUserName');
+                localStorage.removeItem('currentUserEmail');
+                
+                // Đẩy về màn hình đăng nhập nắp trượt
+                window.location.href = 'index.html';
+            }
+            else {
+                // Nếu người dùng hủy đăng xuất, không làm gì cả
+                return;
+            }
+        }
+    </script>
+</body>
+</html>

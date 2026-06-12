@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiếng Trung - Học Tiếng Trung</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="top-navbar">
+        <div class="brand">
+            <svg width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-icon">
+                <path d="M25 35 L50 45 L75 35 L75 75 L50 85 L25 75 Z" fill="#f4a2a2" stroke="#2d3748" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M50 45 L50 85" stroke="#2d3748" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M32 45 L43 49" stroke="#2d3748" stroke-width="3" stroke-linecap="round"/>
+                <path d="M57 49 L68 45" stroke="#2d3748" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="50" cy="55" rx="45" ry="15" transform="rotate(-15 50 55)" stroke="#2d3748" stroke-width="3" fill="none"/>
+                <circle cx="12" cy="62" r="5" fill="#2d3748"/>
+                <circle cx="72" cy="28" r="3" fill="#2d3748"/>
+            </svg>
+            <div class="brand-info">
+                <h1 class="brand-name">KienlongEducation</h1>
+                <p class="brand-slogan">Ứng dụng học tiếng Trung</p>
+            </div>
+        </div>
+
+        <nav class="main-menu">
+            <a href="trangchu.html" class="nav-item">Trang chủ</a>
+            <a href="dashboard.html" class="nav-item active">Từ vựng</a>
+            <a href="#" class="nav-item locked">Ngữ pháp 🔒</a>
+        </nav>
+
+        <div class="user-account">
+            <div class="user-info-trigger">
+                <div class="avatar">T</div>
+                <span class="user-name">Thới Kiến Long ▾</span>
+            </div>
+            <div class="dropdown-menu">
+                <div class="dropdown-header">
+                    <div class="dropdown-name">Thới Kiến Long</div>
+                    <div class="dropdown-email">longgkien@gmail.com</div>
+                    <span class="dropdown-badge">Thành viên</span>
+                </div>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item"><span>☰</span> Bộ từ của tôi</a>
+                <a href="history.html" class="dropdown-item"><span>⏱</span> Lịch sử học tập</a>
+                <a href="profile.html" class="dropdown-item"><span>👤</span> Hồ sơ</a>
+                <a href="#" class="dropdown-item"><span>⚙</span> Cài đặt</a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item text-red" onclick="handleLogout()"><span>↪</span> Đăng xuất</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-banner">
+        <div class="hero-content">
+            <h2 class="hero-title">Chào mừng đến với <span>KienlongEducation</span>!</h2>
+            <p class="hero-desc">
+                Nền tảng học tiếng Trung thông minh, toàn diện từ HSK 1 đến HSK 6. <br>
+                Được phát triển và thiết kế bởi <strong>Thới Kiến Long</strong> - Sinh viên Đại học Bách Khoa TP.HCM (HCMUT).
+            </p>
+            <button class="btn-hero" onclick="window.scrollTo({top: 400, behavior: 'smooth'})">Khám phá các khóa học ↓</button>
+        </div>
+        <div class="hero-image">
+            <svg width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: white; opacity: 0.9;">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="page-header">
+            <div class="header-content">
+                <h1>Tiếng Trung</h1>
+                <p>Chọn bộ từ vựng tiếng Trung để luyện chữ Hán, pinyin và nghe.</p>
+            </div>
+            <div class="header-badge">6 khóa</div>
+        </section>
+
+        <section class="course-grid">
+            
+            <div class="course-card">
+                <div class="card-top">
+                    <span class="tag">Tiếng Trung</span>
+                    <span class="info">📖 1 bài miễn phí</span>
+                </div>
+                <h2>HSK1 3.0 - 500 từ</h2>
+                <p class="status">0 đã thuộc</p>
+                <div class="progress-section">
+                    <div class="progress-labels">
+                        <span>Tiến độ</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+                </div>
+                <button class="btn-action" onclick="window.location.href='lesson.html?course=hsk1'">Tiếp tục học</button>
+            </div>
+
+            <div class="course-card">
+                <div class="card-top">
+                    <span class="tag">Tiếng Trung</span>
+                    <span class="info">📖 1 bài miễn phí</span>
+                </div>
+                <h2>HSK2</h2>
+                <p class="status">0 đã thuộc</p>
+                <div class="progress-section">
+                    <div class="progress-labels">
+                        <span>Tiến độ</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+                </div>
+                <button class="btn-action" onclick="window.location.href='lesson.html?course=hsk2'">Tiếp tục học</button>
+            </div>
+
+            <div class="course-card">
+                <div class="card-top">
+                    <span class="tag">Tiếng Trung</span>
+                    <span class="info">📖 1 bài miễn phí</span>
+                </div>
+                <h2>HSK3</h2>
+                <p class="status">0 đã thuộc</p>
+                <div class="progress-section">
+                    <div class="progress-labels">
+                        <span>Tiến độ</span>
+                        <span>15%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 15%;"></div></div>
+                </div>
+                <button class="btn-action" onclick="window.location.href='lesson.html?course=hsk3'">Tiếp tục học</button>
+            </div>
+
+            <div class="course-card">
+                <div class="card-top">
+                    <span class="tag">Tiếng Trung</span>
+                    <span class="info">📖 1 bài miễn phí</span>
+                </div>
+                <h2>HSK 4</h2>
+                <p class="status">0 đã thuộc</p>
+                <div class="progress-section">
+                    <div class="progress-labels">
+                        <span>Tiến độ</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+                </div>
+                <button class="btn-action" onclick="window.location.href='lesson.html?course=hsk4'">Tiếp tục học</button>
+            </div>
+
+            <div class="course-card">
+                <div class="card-top">
+                    <span class="tag">Tiếng Trung</span>
+                    <span class="info">📖 1 bài miễn phí</span>
+                </div>
+                <h2>HSK 5</h2>
+                <p class="status">0 đã thuộc</p>
+                <div class="progress-section">
+                    <div class="progress-labels">
+                        <span>Tiến độ</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+                </div>
+                <button class="btn-action" onclick="window.location.href='lesson.html?course=hsk5'">Tiếp tục học</button>
+            </div>
+
+            <div class="course-card">
+                <div class="card-top">
+                    <span class="tag">Tiếng Trung</span>
+                    <span class="info">📖 1 bài miễn phí</span>
+                </div>
+                <h2>HSK 6</h2>
+                <p class="status">0 đã thuộc</p>    
+                <div class="progress-section">
+                    <div class="progress-labels">
+                        <span>Tiến độ</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+                </div>
+                <button class="btn-action" onclick="window.location.href='lesson.html?course=hsk6'">Tiếp tục học</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Script đồng bộ tiến độ thực tế -->
+    <script>
+        // Khai báo tổng số từ của từng khóa (bạn có thể chỉnh sửa số này cho khớp với thực tế)
+        const courseTotals = {
+            "hsk1": 500,
+            "hsk2": 200,
+            "hsk3": 300,
+            "hsk4": 600,
+            "hsk5": 1300,
+            "hsk6": 1650
+        };
+
+        // Quét qua tất cả các khóa học
+        for (let courseId in courseTotals) {
+            // Đọc số từ Đã thuộc từ bộ nhớ (nếu chưa học thì là 0)
+            let masteredWords = parseInt(localStorage.getItem(`progress_${courseId}`)) || 0;
+            let totalWords = courseTotals[courseId];
+            
+            // Tính phần trăm
+            let percent = Math.round((masteredWords / totalWords) * 100) || 0;
+            if (percent > 100) percent = 100;
+
+            // Tìm thẻ khóa học tương ứng dựa vào link ở nút bấm (hơi trick một chút nhưng hiệu quả)
+            let courseButton = document.querySelector(`button[onclick*="'lesson.html?course=${courseId}'"]`);
+            
+            if (courseButton) {
+                // Lùi ra ngoài thẻ cha chứa nó
+                let cardBox = courseButton.closest('.course-card'); // Đảm bảo thẻ div bọc ngoài cùng có class 'course-card' (hoặc bạn sửa class này cho khớp thẻ của bạn)
+                
+                if(cardBox) {
+                    // Cập nhật chữ "X đã thuộc"
+                    let masteredTextEl = cardBox.querySelector('p:nth-of-type(1)'); // Tìm thẻ p đầu tiên
+                    if(masteredTextEl) masteredTextEl.textContent = `${masteredWords} đã thuộc`;
+
+                    // Cập nhật số %
+                    let percentTextEl = cardBox.querySelector('.progress-header span:last-child');
+                    if(percentTextEl) percentTextEl.textContent = `${percent}%`;
+
+                    // Cập nhật thanh chạy màu đỏ
+                    let progressFillEl = cardBox.querySelector('.progress-fill');
+                    if(progressFillEl) progressFillEl.style.width = `${percent}%`;
+                }
+            }
+        }
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Tổng số từ của từng khóa (Cập nhật số thực tế của bạn vào đây)
+            const courseTotals = {
+                "hsk1": 500,
+                "hsk2": 200,
+                "hsk3": 300,
+                "hsk4": 600,
+                "hsk5": 1300,
+                "hsk6": 1650
+            };
+
+            // Quét qua các khóa học
+            for (let courseId in courseTotals) {
+                // Đọc tiến độ từ bộ nhớ (do file lesson.js lưu vào)
+                let masteredWords = parseInt(localStorage.getItem(`progress_${courseId}`)) || 0;
+                let totalWords = courseTotals[courseId];
+                let percent = Math.round((masteredWords / totalWords) * 100) || 0;
+                if (percent > 100) percent = 100;
+
+                // 1. Tìm cái nút "Tiếp tục học" của khóa đó (Dựa vào đường link)
+                let allButtons = document.querySelectorAll('button');
+                let targetButton = Array.from(allButtons).find(btn => 
+                    btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(courseId)
+                );
+
+                if (targetButton) {
+                    // 2. Tìm ngược lên cái Thẻ (Card) chứa nút đó
+                    let cardBox = targetButton.parentElement; 
+                    
+                    // 3. Đổi số "0 đã thuộc" thành số thật
+                    let pTags = cardBox.querySelectorAll('p');
+                    for (let p of pTags) {
+                        if (p.textContent.includes('đã thuộc')) {
+                            p.textContent = `${masteredWords} đã thuộc`;
+                        }
+                    }
+
+                    // 4. Đổi số "0%" thành số thật
+                    let percentSpans = cardBox.querySelectorAll('span');
+                    for (let span of percentSpans) {
+                        if (span.textContent.includes('%')) {
+                            span.textContent = `${percent}%`;
+                        }
+                    }
+
+                    // 5. Kéo dài thanh gạch màu đỏ theo % thật
+                    let progressFill = cardBox.querySelector('div[style*="width"]');
+                    if (progressFill) {
+                        progressFill.style.width = `${percent}%`;
+                    }
+                }
+            }
+        });
+
+        // Hàm xử lý Đăng xuất có xác nhận
+        function handleLogout() {
+            // Hiện hộp thoại hỏi người dùng (Trả về true nếu chọn OK, false nếu chọn Hủy)
+            const isConfirm = confirm("Bạn có chắc chắn muốn đăng xuất khỏi KienlongEducation không?");
+            
+            // Nếu người dùng đồng ý đăng xuất
+            if (isConfirm) {
+                // Xóa bộ nhớ
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('currentUserName');
+                localStorage.removeItem('currentUserEmail');
+                
+                // Đẩy về màn hình đăng nhập nắp trượt
+                window.location.href = 'index.html';
+            }
+            else {
+                // Nếu người dùng hủy đăng xuất, không làm gì cả
+                return;
+            }
+        }
+
+        // ============================================
+        // TỰ ĐỘNG ĐỔI TÊN & EMAIL THEO NGƯỜI ĐĂNG NHẬP
+        // ============================================
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Lấy thông tin người dùng từ bộ nhớ (lúc họ đăng nhập)
+            const userName = localStorage.getItem('currentUserName');
+            const userEmail = localStorage.getItem('currentUserEmail');
+
+            // Nếu có người đang đăng nhập thì tiến hành đổi tên
+            if (userName && userEmail) {
+                // Lấy chữ cái đầu tiên của tên để làm Avatar (Ví dụ: Nguyễn -> N)
+                const firstLetter = userName.charAt(0).toUpperCase();
+
+                // 2. Đổi chữ trong hình tròn Avatar
+                const avatarEl = document.querySelector('.avatar');
+                if (avatarEl) avatarEl.textContent = firstLetter;
+
+                // 3. Đổi tên hiển thị trên thanh menu ngang
+                const headerNameEl = document.querySelector('.user-name');
+                if (headerNameEl) headerNameEl.innerHTML = `${userName} ▾`;
+
+                // 4. Đổi tên in đậm trong bảng thả xuống
+                const dropNameEl = document.querySelector('.dropdown-name');
+                if (dropNameEl) dropNameEl.textContent = userName;
+
+                // 5. Đổi email màu xám trong bảng thả xuống
+                const dropEmailEl = document.querySelector('.dropdown-email');
+                if (dropEmailEl) dropEmailEl.textContent = userEmail;
+            }
+        });
+    </script>
+</body>
+</html>

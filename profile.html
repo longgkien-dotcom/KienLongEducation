@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ của bạn - KienlongEducation</title>
+    <link rel="stylesheet" href="dashboard.css"> <style>
+        /* ================= CSS GIAO DIỆN HỒ SƠ ================= */
+        body { background-color: #f8fafc; color: #1e293b; font-family: 'Segoe UI', sans-serif; }
+        
+        .profile-container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 40px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Phần Header Hồ Sơ */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar-large {
+            width: 90px;
+            height: 90px;
+            background-color: #0f172a; /* Màu xanh đen đậm */
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-name-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .profile-name { font-size: 28px; font-weight: 800; color: #0f172a; margin: 0; }
+        
+        .tag { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px; }
+        .tag-outline { border: 1px solid #cbd5e0; color: #475569; }
+        .tag-green { background-color: #d1fae5; color: #059669; }
+
+        .profile-email-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #475569;
+            font-size: 15px;
+        }
+
+        .verified-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #059669;
+            background: #ecfdf5;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid #a7f3d0;
+        }
+
+        .profile-desc {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Bảng thông tin chi tiết */
+        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+        .info-table td { padding: 18px 0; border-bottom: 1px solid #f1f5f9; font-size: 15px; }
+        .info-table td:first-child { color: #64748b; width: 40%; font-weight: 500; }
+        .info-table td:last-child { color: #0f172a; font-weight: 600; text-align: right; }
+        .info-table tr:last-child td { border-bottom: none; }
+
+        /* Cụm nút bấm */
+        .profile-actions { display: flex; gap: 15px; }
+        .btn { padding: 12px 25px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; transition: 0.2s; border: none; }
+        .btn-dark { background-color: #0f172a; color: white; }
+        .btn-dark:hover { background-color: #1e293b; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        .btn-outline { background-color: white; border: 1px solid #cbd5e0; color: #0f172a; }
+        .btn-outline:hover { background-color: #f8fafc; border-color: #94a3b8; }
+    </style>
+</head>
+<body>
+
+    <header class="top-navbar">
+        <div class="brand">
+            <svg width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-icon">
+                <path d="M25 35 L50 45 L75 35 L75 75 L50 85 L25 75 Z" fill="#fca5a5" stroke="#2d3748" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M50 45 L50 85" stroke="#2d3748" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M32 45 L43 49" stroke="#2d3748" stroke-width="3" stroke-linecap="round"/>
+                <path d="M57 49 L68 45" stroke="#2d3748" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="50" cy="55" rx="45" ry="15" transform="rotate(-15 50 55)" stroke="#2d3748" stroke-width="3" fill="none"/>
+            </svg>
+            <div class="brand-info">
+                <h1 class="brand-name">KienlongEducation</h1>
+                <p class="brand-slogan">Ứng dụng học tiếng Trung</p>
+            </div>
+        </div>
+
+        <nav class="main-menu">
+            <a href="trangchu.html" class="nav-item">Trang chủ</a>
+            <a href="dashboard.html" class="nav-item">Từ vựng</a>
+            <a href="#" class="nav-item locked">Ngữ pháp 🔒</a>
+        </nav>
+
+        <div class="user-account">
+            <div class="user-info-trigger">
+                <div class="avatar" id="header-avatar">T</div>
+                <span class="user-name" id="header-name">Tải dữ liệu... ▾</span>
+            </div>
+            <div class="dropdown-menu">
+                <div class="dropdown-header">
+                    <div class="dropdown-name" id="dropdown-name">Đang tải...</div>
+                    <div class="dropdown-email" id="dropdown-email">...</div>
+                    <span class="dropdown-badge">Sinh viên HCMUT</span>
+                </div>
+                <div class="dropdown-divider"></div>
+                <a href="dashboard.html" class="dropdown-item"><span>☰</span> Bộ từ của tôi</a>
+                <a href="history.html" class="dropdown-item"><span>⏱</span> Lịch sử học tập</a>
+                <a href="profile.html" class="dropdown-item"><span>👤</span> Hồ sơ</a>
+                <a href="#" class="dropdown-item"><span>⚙</span> Cài đặt</a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item text-red" onclick="handleLogout()"><span>↪</span> Đăng xuất</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar-large" id="main-avatar">T</div>
+            <div>
+                <div class="profile-name-group">
+                    <h2 class="profile-name" id="main-name">Thời Kiến Long</h2>
+                    <span class="tag tag-outline">student</span>
+                    <span class="tag tag-green">active</span>
+                </div>
+                <div class="profile-email-group">
+                    <span id="main-email">✉ longgkien@gmail.com</span>
+                    <span class="verified-badge">✔ Email đã xác minh</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="profile-desc">Theo dõi tài khoản, tiến độ học tập và trạng thái hoàn thành các từ vựng ngay tại một nơi.</p>
+
+        <table class="info-table">
+            <tr>
+                <td>Họ và tên</td>
+                <td id="table-name">Thời Kiến Long</td>
+            </tr>
+            <tr>
+                <td>Số điện thoại</td>
+                <td style="color: #64748b; font-weight: normal;">Chưa cập nhật</td>
+            </tr>
+            <tr>
+                <td>Ngày tham gia</td>
+                <td id="table-date">Đang tải...</td>
+            </tr>
+            <tr>
+                <td>Mã người dùng</td>
+                <td id="table-id" style="font-family: monospace; font-size: 14px;">6a293ad2515db9c...</td>
+            </tr>
+        </table>
+
+        <div class="profile-actions">
+            <button class="btn btn-dark" onclick="window.location.href='dashboard.html'">Tiếp tục học</button>
+            <button class="btn btn-outline" onclick="window.location.reload()">↻ Làm mới dữ liệu</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Kiểm tra xem đã đăng nhập chưa
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (!isLoggedIn) {
+                window.location.href = 'index.html'; // Đuổi về trang chủ nếu chưa đăng nhập
+                return;
+            }
+
+            // 2. Lấy thông tin từ bộ nhớ
+            const userName = localStorage.getItem('currentUserName') || "Người dùng ẩn danh";
+            const userEmail = localStorage.getItem('currentUserEmail') || "Chưa có email";
+            const userAvatarChar = userName.charAt(0).toUpperCase();
+
+            // 3. Đổ dữ liệu vào Header
+            document.getElementById('header-name').innerHTML = `${userName} ▾`;
+            document.getElementById('header-avatar').textContent = userAvatarChar;
+            document.getElementById('dropdown-name').textContent = userName;
+            document.getElementById('dropdown-email').textContent = userEmail;
+
+            // 4. Đổ dữ liệu vào trang Profile
+            document.getElementById('main-name').textContent = userName;
+            document.getElementById('main-email').textContent = `✉ ${userEmail}`;
+            document.getElementById('main-avatar').textContent = userAvatarChar;
+            document.getElementById('table-name').textContent = userName;
+
+            // 5. Tạo Ngày tham gia giả lập (Lấy ngày hiện tại)
+            const today = new Date();
+            const timeString = today.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            const dateString = `${today.getDate()} thg ${today.getMonth() + 1}, ${today.getFullYear()}`;
+            document.getElementById('table-date').textContent = `${timeString} ${dateString}`;
+
+            // 6. Tạo một Mã ID ngẫu nhiên dựa trên email cho giống thật
+            let fakeId = btoa(userEmail).substring(0, 24).toLowerCase() + "a70e034d";
+            document.getElementById('table-id').textContent = fakeId;
+        });
+
+        // Hàm xử lý Đăng xuất có xác nhận
+        function handleLogout() {
+            // Hiện hộp thoại hỏi người dùng (Trả về true nếu chọn OK, false nếu chọn Hủy)
+            const isConfirm = confirm("Bạn có chắc chắn muốn đăng xuất khỏi KienlongEducation không?");
+            
+            // Nếu người dùng đồng ý đăng xuất
+            if (isConfirm) {
+                // Xóa bộ nhớ
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('currentUserName');
+                localStorage.removeItem('currentUserEmail');
+                
+                // Đẩy về màn hình đăng nhập nắp trượt
+                window.location.href = 'index.html';
+            }
+            else {
+                // Nếu người dùng hủy đăng xuất, không làm gì cả
+                return;
+            }
+        }
+    </script>
+</body>
+</html>

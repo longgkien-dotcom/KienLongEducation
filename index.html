@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Học Tiếng Trung</title>
+    <link rel="stylesheet" href="stylewebtiengtrung.css">
+</head>
+<body>
+    <div class="auth-container-modern" id="auth-container">
+         <div class="form-container sign-up-container">
+            <form onsubmit="handleRegister(event)">
+                <h1>Tạo Tài Khoản</h1>
+                <p class="subtitle">注册</p>
+                <input type="text" id="reg-name" placeholder="Tên hiển thị (Ví dụ: Kiến Long)" required />
+                <input type="email" id="reg-email" placeholder="Email của bạn" required />
+                <div class="password-wrapper">
+                    <input type="password" id="reg-pass" placeholder="Mật khẩu (từ 6 ký tự)" required minlength="6" />
+                    <span class="toggle-pwd" onclick="togglePassword('reg-pass', this)">👁️</span>
+                </div>
+                <button type="submit">Đăng Ký</button>
+                <p id="reg-msg" style="color: #38a169; font-size: 13px; margin-top: 10px; display: none;">Đăng ký thành công! Hãy đăng nhập.</p>
+            </form>
+        </div>
+
+        <div class="form-container sign-in-container">
+            <form onsubmit="handleLogin(event)">
+                <h1>Đăng Nhập</h1>
+                <p class="subtitle">登录</p>
+                <input type="email" id="login-email" placeholder="Email hoặc tên đăng nhập" required />
+                <div class="password-wrapper">
+                    <input type="password" id="login-pass" placeholder="Mật khẩu" required />
+                    <span class="toggle-pwd" onclick="togglePassword('login-pass', this)">👁️</span>
+                </div>
+                <a href="#">Quên mật khẩu?</a>
+                <button type="submit">Đăng Nhập</button>
+                <p id="login-error" style="color: #e60000; font-size: 13px; margin-top: 10px; display: none;">Sai email hoặc mật khẩu!</p>
+            </form>
+        </div>
+
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <h1>Chào mừng trở lại!</h1>
+                    <p>Để tiếp tục hành trình học tiếng Trung, vui lòng đăng nhập bằng tài khoản của bạn.</p>
+                    <button class="ghost" id="signInBtn">Trở lại Đăng Nhập</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <h1>Xin chào, bạn mới!</h1>
+                    <p>Nhập thông tin cá nhân và bắt đầu chinh phục HSK cùng KienlongEducation ngay hôm nay.</p>
+                    <button class="ghost" id="signUpBtn">Đăng Ký Ngay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Gắn sự kiện lướt nắp trượt cho 2 nút Ghost
+        const container = document.getElementById('auth-container');
+
+        document.getElementById('signUpBtn').addEventListener('click', () => {
+            container.classList.add("right-panel-active");
+        });
+
+        document.getElementById('signInBtn').addEventListener('click', () => {
+            container.classList.remove("right-panel-active");
+        });
+
+        // Hàm Hiện / Ẩn mật khẩu (Con mắt)
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text'; 
+                icon.textContent = '🙈'; 
+            } else {
+                input.type = 'password'; 
+                icon.textContent = '👁️'; 
+            }
+        }
+
+        // Xử lý Đăng Ký
+        function handleRegister(event) {
+            event.preventDefault(); 
+            
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const pass = document.getElementById('reg-pass').value;
+
+            const user = { name: name, email: email, pass: pass };
+            localStorage.setItem('kienlongUser', JSON.stringify(user));
+
+            const msgBox = document.getElementById('reg-msg');
+            msgBox.style.display = 'block';
+            
+            // Trượt lại về mặt Đăng nhập sau 1.5 giây
+            setTimeout(() => {
+                msgBox.style.display = 'none';
+                container.classList.remove("right-panel-active"); 
+                document.getElementById('login-email').value = email; 
+            }, 1500);
+        }
+
+        // Xử lý Đăng Nhập
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+            const errorMsg = document.getElementById('login-error');
+
+            const savedUser = JSON.parse(localStorage.getItem('kienlongUser'));
+
+            if (savedUser && savedUser.email === email && savedUser.pass === pass) {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('currentUserName', savedUser.name);
+                localStorage.setItem('currentUserEmail', savedUser.email);
+                
+                window.location.href = 'dashboard.html';
+            } else {
+                errorMsg.style.display = 'block';
+                setTimeout(() => { errorMsg.style.display = 'none'; }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>

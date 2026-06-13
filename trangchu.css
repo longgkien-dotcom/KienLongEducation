@@ -1,0 +1,124 @@
+/* ================= BIẾN MÀU SẮC ĐỎ TRẦM ================= */
+:root {
+    --primary-red: #b91c1c; /* Đỏ trầm / Crimson */
+    --dark-red: #7f1d1d;    /* Đỏ bã trầu (Hero bg) */
+    --bg-dark: #2a0808;     /* Nền tối gradient */
+    --light-red: #fef2f2;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --bg-gray: #f9fafb;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+body { background-color: white; color: var(--text-main); overflow-x: hidden; }
+a { text-decoration: none; }
+
+/* ================= HEADER (DÙNG CHUNG) ================= */
+.top-navbar { display: flex; justify-content: space-between; align-items: center; background-color: white; padding: 15px 40px; border-bottom: 1px solid #f3f4f6; position: sticky; top: 0; z-index: 1000; }
+.brand { display: flex; align-items: center; gap: 15px; }
+.brand-name { font-size: 22px; font-weight: 800; color: #2d3748; margin: 0; }
+.brand-slogan { font-size: 13px; color: #718096; margin: 0; }
+.main-menu { display: flex; gap: 30px; align-items: center; }
+.nav-item { color: #4a5568; font-weight: 600; font-size: 15px; transition: 0.3s; padding-bottom: 5px;}
+.nav-item:hover { color: var(--primary-red); }
+.nav-item.active { color: var(--primary-red); border-bottom: 2px solid var(--primary-red); }
+.nav-item.locked { color: #a0aec0 !important; cursor: not-allowed; opacity: 0.7; pointer-events: none;}
+
+.user-account { position: relative; }
+.user-info-trigger { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 10px 0; }
+.avatar { width: 35px; height: 35px; background-color: #edf2f7; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; }
+.user-name { font-weight: 600; font-size: 15px; color: #2d3748; }
+
+/* Dropdown CSS (Đã có từ trước) */
+.dropdown-menu { position: absolute; top: 100%; right: 0; width: 240px; background: white; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: none; flex-direction: column; z-index: 999; overflow: hidden; }
+.user-account:hover .dropdown-menu { display: flex; animation: fadeInDown 0.2s ease-out; }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+.dropdown-header { padding: 15px 20px; }
+.dropdown-name { font-weight: bold; color: #2d3748; font-size: 15px; }
+.dropdown-email { color: #718096; font-size: 13px; margin-bottom: 10px; }
+.dropdown-badge { background: white; border: 1px solid #cbd5e0; color: #4a5568; font-size: 11px; padding: 4px 10px; border-radius: 15px; font-weight: 600; }
+.dropdown-divider { height: 1px; background: #e2e8f0; margin: 0; }
+.dropdown-item { padding: 12px 20px; color: #4a5568; font-size: 14px; display: flex; align-items: center; gap: 12px; transition: 0.2s; }
+.dropdown-item:hover { background: #f8fafc; color: #2d3748; }
+.dropdown-item.text-red { color: #e53e3e; }
+
+/* ================= HERO SECTION (MÀU ĐỎ TRẦM) ================= */
+.hero-section {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--dark-red) 100%);
+    padding: 80px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    min-height: 85vh;
+}
+
+.hero-left { flex: 1; max-width: 600px; padding-right: 50px; }
+.badge-top { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 6px 15px; border-radius: 20px; font-size: 13px; display: inline-block; margin-bottom: 25px; color: #fecaca; }
+.hero-title { font-size: 52px; font-weight: 800; line-height: 1.1; margin-bottom: 25px; }
+.hero-desc { font-size: 18px; color: #fca5a5; line-height: 1.6; margin-bottom: 40px; font-weight: 300; }
+
+.hero-buttons { display: flex; gap: 15px; margin-bottom: 50px; }
+.btn-primary { background: white; color: var(--primary-red); padding: 15px 30px; border-radius: 10px; font-weight: bold; font-size: 16px; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border: none; cursor: pointer; }
+.btn-primary:hover { background: #fef2f2; transform: translateY(-3px); }
+.btn-secondary { background: rgba(255,255,255,0.1); color: white; padding: 15px 30px; border-radius: 10px; font-weight: bold; font-size: 16px; transition: 0.3s; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
+.btn-secondary:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
+
+.hero-stats { display: flex; gap: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; }
+.stat-item h3 { font-size: 28px; font-weight: 800; margin-bottom: 5px; }
+.stat-item p { font-size: 13px; color: #fca5a5; }
+
+.hero-right { flex: 1; display: flex; justify-content: flex-end; position: relative;}
+/* Khối Dashboard giả lập bên phải */
+.mockup-card { background: rgba(25, 25, 25, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); padding: 30px; border-radius: 20px; width: 450px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+.mc-header { display: flex; justify-content: space-between; margin-bottom: 30px; }
+.mc-title { font-size: 16px; font-weight: bold; color: white;}
+.mc-badge { background: var(--primary-red); font-size: 10px; padding: 3px 8px; border-radius: 10px; }
+.mc-row { margin-bottom: 25px; }
+.mc-label { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e0; margin-bottom: 8px;}
+.mc-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden;}
+.mc-fill { height: 100%; background: #fca5a5; border-radius: 3px; }
+
+/* ================= FEATURES SECTION ================= */
+.features-section { padding: 100px 5%; background-color: white; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-tag { color: var(--primary-red); font-size: 14px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; display: block;}
+.section-title { font-size: 36px; font-weight: 800; color: var(--text-main); }
+
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+.feature-card { border: 1px solid #e5e7eb; padding: 40px 30px; border-radius: 16px; transition: 0.3s; background: white; }
+.feature-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); border-color: var(--light-red); border-bottom: 4px solid var(--primary-red);}
+.feature-icon { width: 50px; height: 50px; background: var(--light-red); color: var(--primary-red); border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 24px; margin-bottom: 25px; }
+.feature-title { font-size: 20px; font-weight: bold; margin-bottom: 15px; }
+.feature-desc { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+/* ================= STEPS SECTION ================= */
+.steps-section { padding: 80px 5% 120px; background-color: var(--bg-gray); text-align: center; }
+.steps-grid { display: flex; justify-content: center; gap: 20px; max-width: 1100px; margin: 50px auto; flex-wrap: wrap;}
+.step-card { background: white; padding: 30px; border-radius: 16px; flex: 1; min-width: 220px; text-align: left; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+.step-num { width: 40px; height: 40px; background: var(--text-main); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; margin-bottom: 20px; }
+.step-title { font-weight: bold; font-size: 16px; margin-bottom: 10px; }
+.step-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+.btn-start { background: var(--text-main); color: white; padding: 15px 40px; border-radius: 30px; font-weight: bold; font-size: 16px; border: none; cursor: pointer; transition: 0.3s; }
+.btn-start:hover { background: var(--primary-red); box-shadow: 0 10px 20px rgba(185, 28, 28, 0.2); }
+
+/* ================= FOOTER ================= */
+footer { border-top: 1px solid #e5e7eb; padding: 40px 5%; display: flex; justify-content: space-between; align-items: center; background: white;}
+.footer-left p { color: var(--text-muted); font-size: 13px; margin-top: 5px; }
+.footer-right { color: var(--text-muted); font-size: 13px; }
+/* ================= LINK Ở FOOTER ================= */
+.footer-link {
+    color: #64748b; /* Giữ nguyên màu xám hiện tại của bạn */
+    text-decoration: none; /* Xóa đường gạch chân mặc định xấu xí */
+    transition: all 0.2s ease; /* Giúp hiệu ứng chuyển đổi mượt mà */
+}
+
+/* Hiệu ứng khi di chuột vào */
+.footer-link:hover {
+    color: #1e293b; /* Đổi sang màu xám đen đậm hơn một chút */
+    
+    /* MẸO PRO: Dùng bóng mờ để làm chữ có cảm giác béo/đậm lên 
+    thay vì dùng font-weight: bold (sẽ làm giật các chữ xung quanh) */
+    text-shadow: 0 0 1px #1e293b; 
+}

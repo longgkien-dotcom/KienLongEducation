@@ -4733,21 +4733,77 @@ function renderWritingChar() {
         document.getElementById("btn-writing-next").disabled = false;
         document.getElementById("btn-writing-next").classList.remove("btn-disabled"); return;
     }
-    document.getElementById("writing-char-index").textContent = `Viết chữ ${writingCharIndex + 1}/${writingWordChars.length}: ${char}`;
     document.getElementById("stroke-errors").textContent = "0"; document.getElementById("character-canvas").innerHTML = "";
     hanziWriter = HanziWriter.create('character-canvas', char, {
         width: 250, height: 250, padding: 10, showCharacter: false, showOutline: true, strokeAnimationSpeed: 1.5, delayBetweenStrokes: 150, strokeColor: '#e60000', radicalColor: '#e60000', outlineColor: '#e2e8f0'
     });
     startWritingQuiz();
 }
+let currentAttempt = 1; 
+
 function startWritingQuiz() {
-    let errorCount = 0; document.getElementById("stroke-errors").textContent = errorCount;
+    let errorCount = 0; 
+    document.getElementById("stroke-errors").textContent = errorCount;
+    
+    // Cập nhật dòng text hiển thị lần viết hiện tại
+    const charIndexText = `Viết chữ ${writingCharIndex + 1}/${writingWordChars.length}`;
+    document.getElementById("writing-char-index").textContent = `${charIndexText} (Lần ${currentAttempt}/2)`;
+
     hanziWriter.quiz({
-        onMistake: function() { errorCount++; document.getElementById("stroke-errors").textContent = errorCount; },
+        onMistake: function(strokeData) {
+            errorCount++;
+            document.getElementById("stroke-errors").textContent = errorCount;
+
+            // KIỂM TRA ĐIỀU KIỆN PHẠT: Sai 3 nét
+            if (errorCount >= 3) {
+                // 1. Reset lỗi về 0
+                errorCount = 0; 
+                document.getElementById("stroke-errors").textContent = errorCount;
+                
+                // 2. Gọi hộp thoại thông báo hiện lên
+                const toast = document.getElementById("custom-toast");
+                toast.classList.add("toast-show");
+                
+                // 3. Tự động tắt thông báo sau 2 giây (2000 ms)
+                setTimeout(() => {
+                    toast.classList.remove("toast-show");
+                }, 2000);
+                
+                // Gọi lại quiz() ngay lập tức để reset bảng vẽ mà không tăng số lần
+                hanziWriter.quiz(); 
+            }
+        },
+        
         onComplete: function() {
-            writingCharIndex++;
-            if (writingCharIndex < writingWordChars.length) setTimeout(renderWritingChar, 1000); 
-            else { document.getElementById("btn-writing-next").disabled = false; document.getElementById("btn-writing-next").classList.remove("btn-disabled"); }
+            // NẾU VỪA VIẾT XONG LẦN 1
+            if (currentAttempt === 1) {
+                currentAttempt = 2; // Tăng lên lần 2
+                errorCount = 0;     // Reset lỗi
+                
+                // Cập nhật giao diện
+                document.getElementById("stroke-errors").textContent = errorCount;
+                document.getElementById("writing-char-index").textContent = `${charIndexText} (Lần 2/2)`;
+
+                // Đợi 1 giây rồi xóa bảng bắt viết lại lần 2
+                setTimeout(function() {
+                    hanziWriter.quiz(); 
+                }, 1000);
+                
+            } 
+            // NẾU ĐÃ VIẾT XONG LẦN 2
+            else {
+                currentAttempt = 1; // Trả lại lần 1 chuẩn bị cho chữ cái tiếp theo (nếu có)
+                writingCharIndex++; // Chuyển sang chữ Hán tiếp theo trong từ ghép
+                
+                // Kiểm tra xem đã hết chữ trong từ chưa
+                if (writingCharIndex < writingWordChars.length) {
+                    setTimeout(renderWritingChar, 1000); // Đợi 1 giây rồi load chữ tiếp theo
+                } else {
+                    // Nếu đã viết xong toàn bộ từ -> Mở khóa nút "Từ tiếp theo"
+                    document.getElementById("btn-writing-next").disabled = false; 
+                    document.getElementById("btn-writing-next").classList.remove("btn-disabled");
+                }
+            }
         }
     });
 }

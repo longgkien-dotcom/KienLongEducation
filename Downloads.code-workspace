@@ -1,0 +1,25 @@
+{
+	"folders": [
+		{
+			"path": "../../Downloads"
+		},
+		{
+			"path": "../../../../xampp/htdocs/frontend"
+		},
+		{
+			"path": "../manimations/.venv/Scripts"
+		},
+		{
+			"path": "../manimations"
+		},
+		{
+			"path": "../../../dev/web tiếng trung"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "web_tieng_trung"
+	}
+}

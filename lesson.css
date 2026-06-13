@@ -160,3 +160,31 @@ body { background-color: var(--bg-gray); color: var(--text-main); overflow: hidd
 .feedback-box .meaning-type {
     color: #276749; /* Chuyển sang màu xanh đậm nếu nằm trong khung đáp án đúng */
 }
+
+/* ================= THÔNG BÁO SAI NÉT (TOAST NOTIFICATION) ================= */
+#custom-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Bí quyết để căn chính giữa tuyệt đối */
+    background-color: rgba(45, 55, 72, 0.95); /* Màu xám đen chuẩn theo theme KienlongEducation */
+    color: #ffffff;
+    padding: 15px 30px;
+    border-radius: 8px; /* Bo góc mềm mại */
+    font-size: 16px;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* Đổ bóng tạo chiều sâu */
+    z-index: 9999; /* Luôn nổi lên trên cùng */
+    
+    /* Trạng thái mặc định: tàng hình */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease; /* Hiệu ứng mờ dần mượt mà */
+    pointer-events: none; /* Không che mất các nút bấm khác ở dưới */
+}
+
+/* Khi Javascript gắn class này vào, thông báo sẽ hiện lên */
+#custom-toast.toast-show {
+    opacity: 1;
+    visibility: visible;
+}

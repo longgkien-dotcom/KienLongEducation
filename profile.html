@@ -4,99 +4,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hồ sơ của bạn - KienlongEducation</title>
-    <link rel="stylesheet" href="dashboard.css"> <style>
-        /* ================= CSS GIAO DIỆN HỒ SƠ ================= */
-        body { background-color: #f8fafc; color: #1e293b; font-family: 'Segoe UI', sans-serif; }
-        
-        .profile-container {
-            max-width: 800px;
-            margin: 50px auto;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            padding: 40px;
-            border: 1px solid #e2e8f0;
-        }
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="dashboard.css"> 
+    /* ================= CSS GIAO DIỆN HỒ SƠ ================= */
+    <style>
+    body { background-color: #f8fafc; color: #1e293b; font-family: 'Segoe UI', sans-serif; }
+    
+    .profile-container {
+        max-width: 800px;
+        margin: 50px auto;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        padding: 40px;
+        border: 1px solid #e2e8f0;
+    }
 
-        /* Phần Header Hồ Sơ */
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            margin-bottom: 30px;
-        }
+    /* Phần Header Hồ Sơ */
+    .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 30px;
+    }
 
-        .profile-avatar-large {
-            width: 90px;
-            height: 90px;
-            background-color: #0f172a; /* Màu xanh đen đậm */
-            color: white;
-            font-size: 36px;
-            font-weight: bold;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
+    .profile-avatar-large {
+        width: 90px;
+        height: 90px;
+        background-color: #0f172a; /* Màu xanh đen đậm */
+        color: white;
+        font-size: 36px;
+        font-weight: bold;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
 
-        .profile-name-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
+    .profile-name-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
 
-        .profile-name { font-size: 28px; font-weight: 800; color: #0f172a; margin: 0; }
-        
-        .tag { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px; }
-        .tag-outline { border: 1px solid #cbd5e0; color: #475569; }
-        .tag-green { background-color: #d1fae5; color: #059669; }
+    .profile-name { font-size: 28px; font-weight: 800; color: #0f172a; margin: 0; }
+    
+    .tag { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px; }
+    .tag-outline { border: 1px solid #cbd5e0; color: #475569; }
+    .tag-green { background-color: #d1fae5; color: #059669; }
 
-        .profile-email-group {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            color: #475569;
-            font-size: 15px;
-        }
+    .profile-email-group {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: #475569;
+        font-size: 15px;
+    }
 
-        .verified-badge {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            color: #059669;
-            background: #ecfdf5;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-            border: 1px solid #a7f3d0;
-        }
+    .verified-badge {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: #059669;
+        background: #ecfdf5;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        border: 1px solid #a7f3d0;
+    }
 
-        .profile-desc {
-            color: #64748b;
-            font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 30px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #e2e8f0;
-        }
+    .profile-desc {
+        color: #64748b;
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid #e2e8f0;
+    }
 
-        /* Bảng thông tin chi tiết */
-        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
-        .info-table td { padding: 18px 0; border-bottom: 1px solid #f1f5f9; font-size: 15px; }
-        .info-table td:first-child { color: #64748b; width: 40%; font-weight: 500; }
-        .info-table td:last-child { color: #0f172a; font-weight: 600; text-align: right; }
-        .info-table tr:last-child td { border-bottom: none; }
+    /* Bảng thông tin chi tiết */
+    .info-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+    .info-table td { padding: 18px 0; border-bottom: 1px solid #f1f5f9; font-size: 15px; }
+    .info-table td:first-child { color: #64748b; width: 40%; font-weight: 500; }
+    .info-table td:last-child { color: #0f172a; font-weight: 600; text-align: right; }
+    .info-table tr:last-child td { border-bottom: none; }
 
-        /* Cụm nút bấm */
-        .profile-actions { display: flex; gap: 15px; }
-        .btn { padding: 12px 25px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; transition: 0.2s; border: none; }
-        .btn-dark { background-color: #0f172a; color: white; }
-        .btn-dark:hover { background-color: #1e293b; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
-        .btn-outline { background-color: white; border: 1px solid #cbd5e0; color: #0f172a; }
-        .btn-outline:hover { background-color: #f8fafc; border-color: #94a3b8; }
+    /* Cụm nút bấm */
+    .profile-actions { display: flex; gap: 15px; }
+    .btn { padding: 12px 25px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; transition: 0.2s; border: none; }
+    .btn-dark { background-color: #0f172a; color: white; }
+    .btn-dark:hover { background-color: #1e293b; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+    .btn-outline { background-color: white; border: 1px solid #cbd5e0; color: #0f172a; }
+    .btn-outline:hover { background-color: #f8fafc; border-color: #94a3b8; }
     </style>
 </head>
 <body>
@@ -134,7 +136,7 @@
                     <span class="dropdown-badge">Sinh viên HCMUT</span>
                 </div>
                 <div class="dropdown-divider"></div>
-                <a href="dashboard.html" class="dropdown-item"><span>☰</span> Bộ từ của tôi</a>
+                <a href="#" class="dropdown-item"><span>☰</span> Bộ từ của tôi</a>
                 <a href="history.html" class="dropdown-item"><span>⏱</span> Lịch sử học tập</a>
                 <a href="profile.html" class="dropdown-item"><span>👤</span> Hồ sơ</a>
                 <a href="#" class="dropdown-item"><span>⚙</span> Cài đặt</a>
@@ -149,7 +151,7 @@
             <div class="profile-avatar-large" id="main-avatar">T</div>
             <div>
                 <div class="profile-name-group">
-                    <h2 class="profile-name" id="main-name">Thời Kiến Long</h2>
+                    <h2 class="profile-name" id="main-name">Thới Kiến Long</h2>
                     <span class="tag tag-outline">student</span>
                     <span class="tag tag-green">active</span>
                 </div>
